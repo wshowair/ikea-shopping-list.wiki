@@ -1,15 +1,20 @@
-Welcome to the ikea-shopping-list wiki!
-1- How to create standalone navigation bar?
+Welcome to my technical Wiki. In this section, I am using technical details that I have done during the development of this project. Some of the topic titles does not have any links because I am still working on writing their contents.
 
-2- How to handle keyboard that obscure objects?
+1- Software Design of the App.
 
-3- How to keep the TableView Controller clean?
+2- How to create standalone navigation bar?
 
-4- How to pass data between view controllers?
+3- How to handle keyboard that obscure objects?
 
-5- Core Animation
+4- How to keep the TableView Controller code light & mainta?
 
-6- Testing and Code coverage
+5- How to pass data between view controllers?
 
-7- Software Design of the App.
+6- Core Animation
+
+7- Testing and Code coverage
+
+8- [Auto Layout Visual Format Language.](https://github.com/Wael-Showair/ikea-shopping-list/wiki/Auto-Layout-Visual-Format-Langugate)
+
+
 
