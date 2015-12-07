@@ -1,8 +1,7 @@
 # Align Leading Edges
 Apple [Official Documentation][1] for Auto Layout Visual Format Language is not clear how can I use this language to align edges of views. In New Item Modal Screen, I needed to create UILabel (to indicate error message to the user) programmatically and I have to align its leading edge to the relative UITextField. I wanted to use Visual Format Language to add such constraint.
 
-According to [``` 
-+ constraintsWithVisualFormat:options:metrics:views: ```][2], You can set the options argument to different values so that the visual representation does not always reflect horizontal/vertical spacing. It can be AlignLeadingEdges as I want.
+According to [``` + constraintsWithVisualFormat:options:metrics:views: ```][2], You can set the options argument to different values so that the visual representation does not always reflect horizontal/vertical spacing. It can be AlignLeadingEdges as I want.
 
 Code Sample
 
