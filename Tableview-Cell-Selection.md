@@ -28,8 +28,13 @@ The background will be drawn based on `selectionStyle` & `selectedBackgroundView
 Again I don't really see that the default highlighted text color is white.
 
 So I conclude that selected cell appearance affects the background of the cell while the highlighted cell affects the labels text colors as well as the image (if highlightedImage property is set)
-  
-# Sequence of Events/messages upon selecting a cell
+
+## Triggers point of View
+When the user touches down a cell, it becomes in Highlighted State but when the user lift up his finger (touch up) the cell starts to move to Selected State and UITableView notifies its delegate through [tableView:willSelectRowAtIndexPath:][6]. The becomes in Selected State when [tableView:didSelectRowAtIndexPath:][7] is delivered to the delegate.
+
+# Sequence of Messages upon selecting a cell
+I have created the following ![Messages Sequence](https://drive.google.com/file/d/0Bzbt6J6oj-PBOEJCNVVVcHdKZTg/view?usp=sharing) to give a quick overview about messages that are exchanged between different actors when the user selects a specific cell.
+
 # Different ways to select a cell programatically
 
 
@@ -39,3 +44,5 @@ So I conclude that selected cell appearance affects the background of the cell w
 [3]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/index.html#//apple_ref/occ/instp/UITableViewCell/selectionStyle
 [4]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/index.html#//apple_ref/occ/instp/UITableViewCell/selected
 [5]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/index.html#//apple_ref/occ/instp/UITableViewCell/highlighted
+[6]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willSelectRowAtIndexPath:
+[7]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:
