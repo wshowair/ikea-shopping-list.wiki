@@ -49,7 +49,7 @@ The UITableViewCell method is only used to tell the cell how to render itself wh
 * [- setSelected:animated:][9]
 * [- setHighlighted:animated:][12]
 
-I think the best location to use such methods would be inside [UITableViewDelegate Selection Methods][13]
+Whenever you start using such methods would, you are responsible to revert this operation by yourself. For example: If for some reason you select the UITableViewCell programmatically using the `setSelected:animated:`, then you tap on any cell, then it will get highlighted simultaneously with your manually-selected cell. So you are responsible to unselect it by yourself. I am really not sure why I might exactly need to call such methods manually?
 
 # 5. Cell Selection Animation
 * If you want to change the selection animation duration or property (by default it is background), You have to create a custom UITableViewCell then override [- setSelected:animated:][9]. Just Make sure to trigger super's implementation otherwise you could have unanticipated effects on other selection-related behaviours.
