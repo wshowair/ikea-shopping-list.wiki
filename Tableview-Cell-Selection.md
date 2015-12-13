@@ -33,7 +33,11 @@ So I conclude that selected cell appearance affects the background of the cell w
 When the user touches down a cell, it becomes in Highlighted State but when the user lift up his finger (touch up) the cell starts to move to Selected State and UITableView notifies its delegate through [tableView:willSelectRowAtIndexPath:][6]. The becomes in Selected State when [tableView:didSelectRowAtIndexPath:][7] is delivered to the delegate.
 
 # Sequence of Messages upon selecting a cell
-I have created the following ![Messages Sequence](https://drive.google.com/file/d/0Bzbt6J6oj-PBOEJCNVVVcHdKZTg/view?usp=sharing) to give a quick overview about messages that are exchanged between different actors when the user selects a specific cell.
+I have created the following Sequence Diagram to have better visual implementation to exchanged messages when user selects a cell 
+
+![Message Sequence Diagram Image][8] 
+
+Note that second setHighlighted:animated message is to unhighlight the previous highlighted cell (if any). Also no animation when selecting a cell as opposite to unselecting where it is usually done with animation. This is the default action for any UITabelViewCell as when the user selects a cell, usually he is navigating to detailed scene so there is no need to animate the selection but upon getting back to the tableview again, it is HIG requirement to indicate to the user the cell whose detailed view was just displayed.
 
 # Different ways to select a cell programatically
 
@@ -46,3 +50,4 @@ I have created the following ![Messages Sequence](https://drive.google.com/file/
 [5]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewCell_Class/index.html#//apple_ref/occ/instp/UITableViewCell/highlighted
 [6]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:willSelectRowAtIndexPath:
 [7]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableViewDelegate_Protocol/index.html#//apple_ref/occ/intfm/UITableViewDelegate/tableView:didSelectRowAtIndexPath:
+[8]: https://dl.dropboxusercontent.com/s/tbdqk4q3v6cpzmq/Cell%20Selection%20Sequence%20Diagram.png
