@@ -1,0 +1,29 @@
+# Non-Sticky Tableview header
+[`tableHeaderView`][1] is a special property to set Global Header for the whole table view. The problem is that while scrolling I wanted to display and animate this header. Sometimes it holds important information that you want to display in front of the user all the time while scrolling.
+
+# Solution 1: UITableView & Section Header
+In Tableview with Plain Styles, a Section Views are pinned as long as the user is scrolling in the respective section. So If you have only one section It will stick all the time. You just need to implement [`- headerViewForSection:`][2]. But What if you have more than one section? You should think in different way.
+ 
+# Solution 2: UIViewController with Tableview
+The trick here is to add a tableview with a sibling view (that represents the sticky header) to a normal UIViewController view. What I did not like about this solution ,after implement [here in this code version][3], is that the bouncing effect is only applied to the tableview while the header sticks fixed in size and position all time. It did not give this kind of smooth user experience to the user. I might think of adding Bouncing animation to such fixed header or see next solution :)
+## Implementation Technical Notes
+For unjustified reason, many developers were complaining about vertical spacing between top edges of both UITableView and its first child cell.In my case, I found out that there is _64points_ so I have to set the [contentInset][5] as follows:
+
+```self.listsTableView.contentInset = UIEdgeInsetsMake(-64,0,0,0);```
+
+#Solution 3: UITableview embedded in UIScrollview
+Since UITableview inherits from UIScrollview, this means that technically, I have nested UIScrollviews. The outer scrollview will give the the missing bouncing effect for the fixed header. And now **It looks as if**, it is definitely part of the whole UITableview.
+## Implementation Technical Notes
+1. Make sure that you follow [Auto Layout Guidelines for UIScrollviews][4]. Both of tableview and custom header view are embedded into wrapper view which is the only child of the Outer ScrollView.
+2. Initial implementation for this technique can be found [here in this code version][6]
+## Enhancements
+1. You need to find a suitable way to  prevent the tableview (inner scrollview) from bouncing away from Header view (when contentOffset reaches zero)
+2. It is better to Stick the header even if Outer Scroll View is bouncing because tableview reaches the end of its contents.
+
+
+[1]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/tableHeaderView
+[2]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/headerViewForSection:
+[3]:https://github.com/Wael-Showair/ikea-shopping-list/commit/8deb22fd8dcf72767b64a3b8abc2c9d707d3ad7a
+[4]:https://developer.apple.com/library/ios/documentation/UserExperience/Conceptual/AutolayoutPG/WorkingwithScrollViews.html#//apple_ref/doc/uid/TP40010853-CH24-SW1
+[5]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIScrollView_Class/index.html#//apple_ref/occ/instp/UIScrollView/contentInset
+[6]:https://github.com/Wael-Showair/ikea-shopping-list/commit/a063ec6370899f6664b48013006853f5f239c2f4
