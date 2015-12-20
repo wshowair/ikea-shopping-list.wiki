@@ -16,6 +16,7 @@ Since UITableview inherits from UIScrollview, this means that technically, I hav
 ## Implementation Technical Notes
 1. Make sure that you follow [Auto Layout Guidelines for UIScrollviews][4]. Both of tableview and custom header view are embedded into wrapper view which is the only child of the Outer ScrollView.
 2. Initial implementation for this technique can be found [here in this code version][6]
+
 ## Enhancements
 1. You need to find a suitable way to  prevent the tableview (inner scrollview) from bouncing away from Header view (when contentOffset reaches zero)
 2. It is better to Stick the header even if Outer Scroll View is bouncing because tableview reaches the end of its contents.
