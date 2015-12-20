@@ -23,7 +23,9 @@ Since UITableview inherits from UIScrollview, this means that technically, I hav
 1. You need to find a suitable way to  prevent the tableview (inner scrollview) from bouncing away from Header view (when contentOffset reaches zero)
 2. It is better to Stick the header even if Outer Scroll View is bouncing because tableview reaches the end of its contents.
 
-
+5. Embed UITableViewController in Container View
+The good point about this idea is that you don't have to change any UITableViewController code, Just embed it in View Controller Containment view as [answered here][8]
+ 
 [1]: https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instp/UITableView/tableHeaderView
 [2]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UITableView_Class/index.html#//apple_ref/occ/instm/UITableView/headerViewForSection:
 [3]:https://github.com/Wael-Showair/ikea-shopping-list/commit/8deb22fd8dcf72767b64a3b8abc2c9d707d3ad7a
@@ -31,3 +33,4 @@ Since UITableview inherits from UIScrollview, this means that technically, I hav
 [5]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIScrollView_Class/index.html#//apple_ref/occ/instp/UIScrollView/contentInset
 [6]:https://github.com/Wael-Showair/ikea-shopping-list/commit/a063ec6370899f6664b48013006853f5f239c2f4
 [7]:https://github.com/Wael-Showair/ikea-shopping-list/wiki/Tableview-with-Sticky-Header-%28Stationary-View%29/_edit#4-uitableview-embedded-in-uiscrollview
+[8]:http://stackoverflow.com/questions/23969587/is-it-possible-to-have-a-fixed-uitableview-header-while-using-sections#answer-34173227
