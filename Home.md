@@ -12,12 +12,15 @@ Welcome to my technical Wiki. In this section, I am using technical details that
 
 6- Two Sided Door Animation using Core Animation
 
-7- Testing and Code coverage
+7 - Testing and Code coverage
 
-8- [Auto Layout Visual Format Language.][8]
+8 - [Auto Layout Visual Format Language.][8]
 
-9- [Text Field Validation with Error Display - Text Programming][9]
+9 - [Text Field Validation with Error Display - Text Programming][9]
+
+10- [TableView with Sticky Header][10]
 
 
 [8]: https://github.com/Wael-Showair/ikea-shopping-list/wiki/Auto-Layout-Visual-Format-Langugate
 [9]: https://github.com/Wael-Showair/ikea-shopping-list/wiki/Text-Field-Validation-with-Error-Display---Text-Programming
+[10]: https://github.com/Wael-Showair/ikea-shopping-list/wiki/Tableview-with-Sticky-Header-(Stationary-View)
