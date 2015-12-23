@@ -4,12 +4,13 @@
 # 2. UITableView & Section Header Solution
 In Tableview with Plain Styles, a Section Views are pinned as long as the user is scrolling in the respective section. So If you have only one section It will stick all the time. You just need to implement [`- headerViewForSection:`][2]. But What if you have more than one section? You should think in different way.
  
-# 3. Embed UITableView in UIViewController Solution
+# 3. Embed UITableView in UIViewController
 The trick here is to add a tableview with a sibling view (that represents the sticky header) to a normal UIViewController view. What I did not like about this solution ,after implement [here in this code version][3], is that the bouncing effect is only applied to the tableview while the header sticks fixed in size and position all time. It did not give this kind of smooth user experience to the user. I might think of adding Bouncing animation to such fixed header or see [UITableview embedded in UIScrollview][7]
 ## 3.1 Technical Notes
-For unjustified reason, many developers were complaining about vertical spacing between top edges of both UITableView and its first child cell.In my case, I found out that there is _64points_ so I have to set the [contentInset][5] as follows:
+Many developers were complaining about vertical spacing between top edges of both UITableView and its first child cell.In my case, I found out that there is _64points_ so I have to set the [contentInset][5] as follows:
 
 ```self.listsTableView.contentInset = UIEdgeInsetsMake(-64,0,0,0);```
+The reason behind this as i think is in some cases if you have a navigation bar and you are adding scroll view, as fullscreen view so you will need this 64point spacing from the top. By the way it is gonna be automatically 32 points on landscape orientation.
 
 #4. UITableview embedded in UIScrollview
 Since UITableview inherits from UIScrollview, this means that technically, I have nested UIScrollviews. The outer scrollview will give the the missing bouncing effect for the fixed header. And now **It looks as if**, it is definitely part of the whole UITableview.
