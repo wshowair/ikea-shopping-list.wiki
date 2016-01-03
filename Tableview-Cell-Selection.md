@@ -1,3 +1,5 @@
+It is worth mentioning that if you are using UITableViewController, you almost got nothing to worry about selecting a cell. For example, If you navigate to detailed page of any cell then returned back, the UITableViewController automatically animating cell deselection as suggested by HIG. On the other hand, If I embed UITableView inside a ViewController, I have to deselect the current cell in `-viewDidAppear:(BOOL)animated` method which is not a big deal. This is just for reference.
+
 # 1. Set Custom background color for selected cell
 It is as simple as setting [selectedBackgroundView][1] property in `UITableViewCell` class **provided that** the [selectionStyle][3] property is **NOT SET** to `UITableViewCellSelectionStyleNone`
 ``` objective-c
