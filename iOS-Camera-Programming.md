@@ -17,6 +17,10 @@ The main advantage of this class is that I did not have to write a lot of code t
 For these reasons, I decided to switch to AVFoundation framework to have control over all of previously-mentioned points. Just for my reference, it is better to use [Camera Programming Topics for iOS][7] while using UIImagePickerController class.
 
 # Control iPhone Camera using AVFoundation
+In summary, you have to follow [Still and Video Media Capture][8]. I have created session using back camera as input Device and uses [AVCaptureVideoDataOutput][9] as an output for the camera so that I can process uncompressed video frames of the camera live preview. As a last step for presenting the camera view properly, I added a dedicated view DetectionArea as a subview to camera preview view. Note that I override drawRect of this new view and used UIBezierPath to draw a transparent rectangle in the middle of this view while the remaining area is having black background with opacity.
+By this way, I finally got uncompressed video frames of the live preview that I can make use of them for image processing step. Also I controlled the sized of the camera preview view since It starts just below the navigation bar and on top of my custom toolbar.
+
+It is worth mentioning that [AVFoundation Programming Guide][10] is the best resource to follow while development. There are practical code examples on how to use the framework at the end of guide home page. I just followed the first code sample and everything was straight forward.
 
 [1]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIImagePickerController_Class/index.html#//apple_ref/doc/uid/TP40007070-CH3-SW4
 [2]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/AVFoundationPG/Articles/00_Introduction.html#//apple_ref/doc/uid/TP40010188
@@ -25,3 +29,6 @@ For these reasons, I decided to switch to AVFoundation framework to have control
 [5]:https://github.com/Wael-Showair/ikea-shopping-list/commit/f16b9a20c77d01d583553b183be03f06f8b50c26
 [6]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/CameraAndPhotoLib_TopicsForIOS/Articles/TakingPicturesAndMovies.html#//apple_ref/doc/uid/TP40010406-SW3
 [7]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/CameraAndPhotoLib_TopicsForIOS/Introduction/Introduction.html#//apple_ref/doc/uid/TP40010405-SW1
+[8]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/AVFoundationPG/Articles/04_MediaCapture.html#//apple_ref/doc/uid/TP40010188-CH5-SW2
+[9]:https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureVideoDataOutput_Class/index.html#//apple_ref/occ/cl/AVCaptureVideoDataOutput
+[10]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/AVFoundationPG/Articles/00_Introduction.html#//apple_ref/doc/uid/TP40010188
