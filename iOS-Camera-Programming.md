@@ -1,6 +1,5 @@
 To use the camera in iOS there are two approaches to take. The first one is by using [UIImagePickerController][1] where it gives you quick access to the camera with minimal code to write. You can't really make a lot of customization using this class. The second approach is by using [AVFoundation framework][2] where you have full power over controlling almost everything in the camera such as from controls,focus,flash mode, exposure, live preview..etc
 In the following sections I am going to add some note about the pros and the cons of both approaches taking into consideration the context of this app which is helping the user to open his camera and capture a photo with specific shopping item then using some sort of Optical Character Recognition (OCR), I should be able to parse the shopping item name, price & aisle number to pick-up.
-Note that I used File's Owner in Nib Files during the implementation.
 
 # Control iPhone Camera using UIImagePickerController
 The main advantage of this class is that I did not have to write a lot of code to open the camera and capture a photo. The main disadvantage is that I couldn't customize the live preview of the camera (showing the user what the camera is going to capture or record). I wanted to create a custom preview by adding  a dark overlay with a rectangular area to represent the detection area of the tag of the shopping item. There are default controls for the camera that you can control by the property [`showsCameraControls`][3] . You can even use [`cameraOverlayView`][4] to present your custom controls on top of or instead of default controls. You can have a look at [hash commit][5] as an example of my initial implementation for this special class where I added keyboard icon entry beside default camera controls on the bottom toolbar. After exploring sometime, I decided that certainly I did not want this class because of the following reasons:
@@ -16,6 +15,8 @@ The main advantage of this class is that I did not have to write a lot of code t
 5. Didn't want to save any photos into Photo Library. Just want to process the image on the fly.
 
 For these reasons, I decided to switch to AVFoundation framework to have control over all of previously-mentioned points. Just for my reference, it is better to use [Camera Programming Topics for iOS][7] while using UIImagePickerController class.
+
+Note that I used File's Owner field in Nib Files during the implementation of this class.
 
 # Control iPhone Camera using AVFoundation
 In summary, you have to follow [Still and Video Media Capture][8]. I have created session using back camera as input Device and uses [AVCaptureVideoDataOutput][9] as an output for the camera so that I can process uncompressed video frames of the camera live preview. As a last step for presenting the camera view properly, I added a dedicated view DetectionArea as a subview to camera preview view. Note that I override drawRect of this new view and used UIBezierPath to draw a transparent rectangle in the middle of this view while the remaining area is having black background with opacity.
