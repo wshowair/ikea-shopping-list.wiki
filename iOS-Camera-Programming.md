@@ -22,6 +22,8 @@ By this way, I finally got uncompressed video frames of the live preview that I 
 
 It is worth mentioning that [AVFoundation Programming Guide][10] is the best resource to follow while development. There are practical code examples on how to use the framework at the end of guide home page. I just followed the first code sample and everything was straight forward.
 
+The initial code that I have extracted from Apple source code in [this has commit][11]
+
 [1]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIImagePickerController_Class/index.html#//apple_ref/doc/uid/TP40007070-CH3-SW4
 [2]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/AVFoundationPG/Articles/00_Introduction.html#//apple_ref/doc/uid/TP40010188
 [3]:https://developer.apple.com/library/ios/documentation/UIKit/Reference/UIImagePickerController_Class/index.html#//apple_ref/occ/instp/UIImagePickerController/showsCameraControls
@@ -32,3 +34,4 @@ It is worth mentioning that [AVFoundation Programming Guide][10] is the best res
 [8]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/AVFoundationPG/Articles/04_MediaCapture.html#//apple_ref/doc/uid/TP40010188-CH5-SW2
 [9]:https://developer.apple.com/library/ios/documentation/AVFoundation/Reference/AVCaptureVideoDataOutput_Class/index.html#//apple_ref/occ/cl/AVCaptureVideoDataOutput
 [10]:https://developer.apple.com/library/ios/documentation/AudioVideo/Conceptual/AVFoundationPG/Articles/00_Introduction.html#//apple_ref/doc/uid/TP40010188
+[11]:https://github.com/Wael-Showair/ikea-shopping-list/commit/53c4cf99665841377b891a8ed1eb4324bb92265e
